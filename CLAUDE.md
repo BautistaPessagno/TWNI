@@ -53,7 +53,7 @@ All platform-specific code uses `#if os(iOS)` / `#if os(macOS)`. macOS-only file
 ## Key patterns
 
 - **`@Observable` (not `ObservableObject`)**. Views take `TimerManager` as a plain `var` (or `@Bindable var` when they bind settings).
-- **Handcrafted pbxproj** — IDs use prefixed patterns: `AA` (build files), `AB` (file refs), `AC` (product refs), `AD` (frameworks), `AE` (groups), `AF` (targets), `B0` (project), `B1` (config lists), `B2` (configs). Add new files following this convention (next free: `AA000048`, `AB000050`, `AE000019`, `AF000040`).
+- **Handcrafted pbxproj** — IDs use prefixed patterns: `AA` (build files), `AB` (file refs), `AC` (product refs), `AD` (frameworks), `AE` (groups), `AF` (targets), `B0` (project), `B1` (config lists), `B2` (configs). Add new files following this convention. Take the next free number for each prefix from `TWNI.xcodeproj/project.pbxproj`; a reused ID breaks the project.
 - **`Swift.min()`/`Swift.max()`** — inside `Int` extensions, qualify `min`/`max` with `Swift.`.
 - **Timers use Combine** — `Timer.publish(every:on:in:)` with `.autoconnect().sink {}`. `NotificationService` is `@unchecked Sendable` with `@preconcurrency import UserNotifications`.
 - **Design system** — monochrome named colors in Assets.xcassets (`monoAccent`, `monoCard`, `monoBorder`, `monoPrimary`, `monoSecondary`, `monoTertiary`, `monoSurface`, `monoElevated`, `monoProgressFill`, `monoProgressTrack`). Secondary and tertiary text pass WCAG AA (≥ 4.5:1) on every surface; keep it that way. Reusable pieces: `.monochromeCard()`, `MonochromePrimaryButtonStyle`, `MonochromeSecondaryButtonStyle`, `CapsuleButtonStyle`, `ScoreRing`, `StreakBadge`, `InfoChip`, `HoldToSkipButton`.
